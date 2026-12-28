@@ -5,7 +5,7 @@
   "keywords": ["Drupal", "tripal", "development", "drush-integration"],
   "homepage": "https://github.com/tripal/tripal_devtools",
   "support": {
-    "issues": "https://github.com/tripal/tripal_jbrowse/issues"
+    "issues": "https://github.com/tripal/tripal_devtools/issues"
   },
   "license": "GPL-2.0-or-later",
   "minimum-stability": "dev",
