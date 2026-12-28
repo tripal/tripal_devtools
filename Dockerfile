@@ -12,13 +12,6 @@ WORKDIR /var/www/drupal/web
 
 COPY ./ /var/www/drupal/web/modules/contrib/tripal_devtools
 
-## Install drush and drupal code generator for drupal 12.
-#RUN if [ "${drupalversion%%.*}" = "12" ]; then \
-#      cd /var/www/drupal \
-#      && composer require --dev 'drush/drush:^15@rc' 'chi-teck/drupal-code-generator:^4@dev' -W; \
-#    fi
-
-## Install and Prepare Chado with the name set above.
 RUN if [ "${drupalversion#11.4}" != "${drupalversion}" ]; then \
       dr="drush"; \
     else \
