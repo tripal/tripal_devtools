@@ -1,11 +1,12 @@
-<?php declare(strict_types = 1);
+<?php
+
+declare(strict_types=1);
 
 namespace Drupal\tripal_devtools\Drush\Generators;
 
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Drupal\Core\Extension\Exception\UnknownExtensionException;
 use Drupal\Core\Extension\ModuleExtensionList;
-use DrupalCodeGenerator\Application;
 use DrupalCodeGenerator\Asset\AssetCollection;
 use DrupalCodeGenerator\Attribute\Generator;
 use DrupalCodeGenerator\Command\BaseGenerator;
@@ -13,6 +14,9 @@ use DrupalCodeGenerator\GeneratorType;
 use DrupalCodeGenerator\Validator\Required;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
+/**
+ * Generates a Tripal extension module.
+ */
 #[Generator(
   name: 'tripal:extension-module',
   description: 'Generates a Tripal extension module',
@@ -70,11 +74,11 @@ final class TripalExtensionModuleGenerator extends BaseGenerator implements Cont
 
     if ($vars['form'] = $ir->confirm('Would you like to create settings form?', TRUE)) {
       $assets->addFile('{machine_name}/src/Form/{machine_name|camelize}SettingsForm.php')
-      ->template('SettingsForm.php.twig');
+        ->template('SettingsForm.php.twig');
       $assets->addFile('{machine_name}/config/schema/{machine_name}.schema.yml')
-      ->template('module.schema.yml.twig');
+        ->template('module.schema.yml.twig');
       $assets->addFile('{machine_name}/{machine_name}.links.menu.yml')
-      ->template('module.links.menu.twig');
+        ->template('module.links.menu.twig');
     }
 
     $assets->addFile('{machine_name}/{machine_name}.info.yml', 'module.info.yml.twig');

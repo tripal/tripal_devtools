@@ -16,6 +16,7 @@ use Symfony\Component\Console\Question\Question;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
+use Twig\TwigFilter;
 
 /**
  * Generates a Tripal extension module.
@@ -207,7 +208,7 @@ final class TripalExtensionModuleGenerator extends Command {
     ]);
 
     // Register the filters used by the existing templates.
-    $twig->addFilter(new \Twig\TwigFilter(
+    $twig->addFilter(new TwigFilter(
       'camelize',
       static function (string $value): string {
         return str_replace(
@@ -218,7 +219,7 @@ final class TripalExtensionModuleGenerator extends Command {
       },
     ));
 
-    $twig->addFilter(new \Twig\TwigFilter(
+    $twig->addFilter(new TwigFilter(
       'u2h',
       static function (string $value): string {
         return str_replace('_', '-', $value);

@@ -307,17 +307,11 @@ final class AdminReadmeGridGenerator extends Command {
       }
     }
 
-    $php_versions = $strategy_matrix[
-      self::WORKFLOW_VERSION['php']
-    ];
+    $php_versions = $strategy_matrix[self::WORKFLOW_VERSION['php']];
 
-    $drupal_versions = $strategy_matrix[
-      self::WORKFLOW_VERSION['drupal']
-    ];
+    $drupal_versions = $strategy_matrix[self::WORKFLOW_VERSION['drupal']];
 
-    $pgsql_versions = $strategy_matrix[
-      self::WORKFLOW_VERSION['pgsql']
-    ];
+    $pgsql_versions = $strategy_matrix[self::WORKFLOW_VERSION['pgsql']];
 
     // Build the complete technology stack.
     $webserver_stack = [];
@@ -333,17 +327,11 @@ final class AdminReadmeGridGenerator extends Command {
     // Apply matrix exclusions.
     foreach ($strategy_matrix['exclude'] ?? [] as $exclude) {
 
-      $excluded_php = $exclude[
-        self::WORKFLOW_VERSION['php']
-      ] ?? NULL;
+      $excluded_php = $exclude[self::WORKFLOW_VERSION['php']] ?? NULL;
 
-      $excluded_drupal = $exclude[
-        self::WORKFLOW_VERSION['drupal']
-      ] ?? NULL;
+      $excluded_drupal = $exclude[self::WORKFLOW_VERSION['drupal']] ?? NULL;
 
-      $excluded_pgsql = $exclude[
-        self::WORKFLOW_VERSION['pgsql']
-      ] ?? NULL;
+      $excluded_pgsql = $exclude[self::WORKFLOW_VERSION['pgsql']] ?? NULL;
 
       foreach ($webserver_stack as $php => &$drupal_stack) {
 
