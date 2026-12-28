@@ -16,16 +16,16 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 
 /**
- * Generates a Tripal Field Formatter.
+ * Generates a Chado Field Formatter.
  */
 #[AsCommand(
-  name: 'tripal:field-formatter',
-  description: 'Generates a Tripal Formatter to be used with an existing Tripal Field.',
+  name: 'tripal-chado:field-formatter',
+  description: 'Generates a Chado Formatter to be used with an existing Chado Field.',
 )]
-final class TripalFieldFormatterGenerator extends Command {
+final class ChadoFieldFormatterGenerator extends Command {
 
   /**
-   * Constructs the Tripal Field Formatter generator.
+   * Constructs the Chado Field Formatter generator.
    *
    * @param \Drupal\Core\Extension\ModuleExtensionList $moduleList
    *   The module extension list.
@@ -68,7 +68,7 @@ final class TripalFieldFormatterGenerator extends Command {
     // Field Formatter ID.
     $question = new Question(
       'Field Formatter ID: ',
-      $machine_name . '_example_formatter',
+      'chado_example_formatter',
     );
 
     $question->setValidator(function ($value): string {
@@ -176,7 +176,7 @@ final class TripalFieldFormatterGenerator extends Command {
     }
 
     // Locate the generator template.
-    $template_directory = dirname(__DIR__, 2) . '/templates/generator/tripal_field';
+    $template_directory = dirname(__DIR__, 2) . '/templates/generator/chado_field';
 
     $loader = new FilesystemLoader($template_directory);
     $twig = new Environment($loader, [
@@ -185,7 +185,7 @@ final class TripalFieldFormatterGenerator extends Command {
     ]);
 
     // Render the existing Twig template.
-    $content = $twig->render('tripal-field-formatter.twig', [
+    $content = $twig->render('chado-field-formatter.twig', [
       'machine_name' => $machine_name,
       'formatter_id' => $formatter_id,
       'formatter_label' => $formatter_label,
@@ -208,7 +208,7 @@ final class TripalFieldFormatterGenerator extends Command {
       return Command::FAILURE;
     }
 
-    $io->success("Generated Field Formatter: $filename");
+    $io->success("Generated Chado Field Formatter: $filename");
 
     return Command::SUCCESS;
   }
