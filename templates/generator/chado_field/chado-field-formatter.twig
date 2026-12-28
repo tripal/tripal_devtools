@@ -23,7 +23,7 @@ class {{ formatter_class }} extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     $elements = [];
 
     // Use render arrays to generate markup for your field.
