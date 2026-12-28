@@ -222,6 +222,7 @@ final class AdminReadmeGridGenerator extends BaseGenerator {
       $header_choices = $grid_header;
       $header_choices[0] = 'none - Keep all columns';
 
+      // @todo check this int cast.
       $col_remove = (int) $ir->choice(
         'Select grid column header to remove',
         array_values($header_choices),
