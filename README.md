@@ -5,8 +5,7 @@ Provides tools to make development of Tripal extension modules easier!
 ## Requirements
 
  - Tripal 4.x
- - Drush 13.6+
- - PHP 8.2+
+ - PHP 8.3+
 
 ## Usage
 
@@ -17,9 +16,9 @@ composer.
 
 ## Tools
 
-### Drush integrated generators
+### Integrated generators
 
-This module provides a large number of file generators for Tripal plugins. They use Drush 12+ and Drush-Generator v3 (included in Drush 12).
+This module provides a large number of file generators for Tripal plugins. They use Drush-Generator v3-4.
 
 The following commands are currently implemented:
 
@@ -40,10 +39,10 @@ The following commands are currently implemented:
 
 **Assumes you have set up your development environment as descriped under Docker Setup above.**
 
-Now that you have linked the internal docker copy and your local copy you can run drush inside your docker to generate the files and see them appear locally!
+Now that you have linked the internal docker copy and your local copy you can run dr inside your docker to generate the files and see them appear locally!
 
 ```
-docker exec -it CONTAINERNAME drush generate tripal-chado:field
+docker exec -it CONTAINERNAME dr generate tripal-chado:field
 ```
 
 And then answer the prompts. The generator then takes your answers, fills them into our templates and provides you with a set of files to work with!

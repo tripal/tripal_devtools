@@ -6,9 +6,8 @@
     _form: 'Drupal\{{ machine_name }}\Form\{{ machine_name|camelize }}SettingsForm'
   requirements:
   {% if permissions %}
-    _permission: 'administer {{ machine_name }}'
-  {% endif %}
-  {% if not permissions %}
+    _permission: 'administer {{ machine_name }} configuration'
+  {% else %}
     _permission: 'administer tripal'
   {% endif %}
 {% endif %}
